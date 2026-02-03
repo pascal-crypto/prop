@@ -95,3 +95,12 @@ const styles: any = {
     image: { borderRadius: '20px', marginBottom: '20px' },
     //   text: { fontSize: '18px', lineHeight: '1.6' },
 };
+
+<style jsx global>{`
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+  }
+`}</style>
+
