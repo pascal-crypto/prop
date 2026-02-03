@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useRef } from 'react';
+import Image from 'next/image';
+
 
 export default function ValentinePage() {
   const router = useRouter();
@@ -19,6 +21,18 @@ export default function ValentinePage() {
   return (
     <main style={styles.container}>
       <div style={styles.card}>
+
+        <Image
+          src="/love.gif"
+          alt="Love"
+          width={260}
+          height={260}
+          priority
+          style={styles.gif}
+        />
+
+
+
         <h1 style={styles.title}>Hey My Love 💖</h1>
         <p style={styles.text}>Will you be my Valentine?</p>
 
@@ -53,47 +67,66 @@ const styles: any = {
     background: 'linear-gradient(135deg, #ff9a9e, #fad0c4)',
   },
   card: {
-  background: '#ffffff',
-  padding: '40px',
-  borderRadius: '20px',
-  textAlign: 'center',
-  width: '90%',
-  maxWidth: '420px',
-  boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
-},
+    background: '#ffffff',
+    padding: '50px 40px',
+    borderRadius: '28px',
+    textAlign: 'center',
+    width: '90%',
+    maxWidth: '420px',
+    boxShadow: '0 25px 50px rgba(0,0,0,0.2)',
+  },
 
- title: {
-  color: '#ff2e63',
-  fontWeight: 700,
-},
+  gif: {
+    display: 'block',
+    margin: '0 auto 25px auto',
+    animation: 'float 3s ease-in-out infinite',
+  },
 
-text: {
-  fontSize: '18px',
-  marginBottom: '30px',
-  color: '#222',
-  fontWeight: 500,
-  lineHeight: '1.6',
-},
+  title: {
+    color: '#ff2e63',
+    fontWeight: 700,
+    marginBottom: '10px',
+  },
 
-  buttonBox: { position: 'relative', height: '120px' },
+  text: {
+    fontSize: '20px',
+    color: '#222',
+    fontWeight: 500,
+    marginBottom: '40px',
+  },
+
+  buttonBox: {
+    position: 'relative',
+    height: '140px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '20px',
+  },
+
   yesBtn: {
-    padding: '14px 28px',
-    borderRadius: '30px',
+    padding: '16px 36px',
+    borderRadius: '40px',
     border: 'none',
     background: '#ff4d6d',
     color: '#fff',
-    fontSize: '16px',
+    fontSize: '18px',
+    fontWeight: 600,
     cursor: 'pointer',
+    boxShadow: '0 10px 25px rgba(255, 77, 109, 0.45)',
   },
+
   noBtn: {
     position: 'absolute',
-    top: '60px',
+    top: '70px',
     left: '50%',
     transform: 'translateX(-50%)',
     padding: '14px 28px',
     borderRadius: '30px',
     border: 'none',
     background: '#eee',
+    fontSize: '16px',
     cursor: 'pointer',
   },
+
 };
