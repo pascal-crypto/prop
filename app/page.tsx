@@ -1,65 +1,99 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useRouter } from 'next/navigation';
+import { useRef } from 'react';
+
+export default function ValentinePage() {
+  const router = useRouter();
+  const noBtnRef = useRef<HTMLButtonElement>(null);
+
+  const moveNoButton = () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 150 - 75;
+
+    if (noBtnRef.current) {
+      noBtnRef.current.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main style={styles.container}>
+      <div style={styles.card}>
+        <h1 style={styles.title}>Hey My Love 💖</h1>
+        <p style={styles.text}>Will you be my Valentine?</p>
+
+        <div style={styles.buttonBox}>
+          <button
+            style={styles.yesBtn}
+            onClick={() => router.push('/yes')}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Yes 💕
+          </button>
+
+          <button
+            ref={noBtnRef}
+            style={styles.noBtn}
+            onMouseEnter={moveNoButton}
+            onTouchStart={moveNoButton}
           >
-            Documentation
-          </a>
+            No 🙈
+          </button>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
+
+const styles: any = {
+  container: {
+    height: '100vh',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'linear-gradient(135deg, #ff9a9e, #fad0c4)',
+  },
+  card: {
+  background: '#ffffff',
+  padding: '40px',
+  borderRadius: '20px',
+  textAlign: 'center',
+  width: '90%',
+  maxWidth: '420px',
+  boxShadow: '0 20px 40px rgba(0,0,0,0.18)',
+},
+
+ title: {
+  color: '#ff2e63',
+  fontWeight: 700,
+},
+
+text: {
+  fontSize: '18px',
+  marginBottom: '30px',
+  color: '#222',
+  fontWeight: 500,
+  lineHeight: '1.6',
+},
+
+  buttonBox: { position: 'relative', height: '120px' },
+  yesBtn: {
+    padding: '14px 28px',
+    borderRadius: '30px',
+    border: 'none',
+    background: '#ff4d6d',
+    color: '#fff',
+    fontSize: '16px',
+    cursor: 'pointer',
+  },
+  noBtn: {
+    position: 'absolute',
+    top: '60px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    padding: '14px 28px',
+    borderRadius: '30px',
+    border: 'none',
+    background: '#eee',
+    cursor: 'pointer',
+  },
+};
